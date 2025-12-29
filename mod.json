@@ -17,7 +17,7 @@
 		]
 	},
 	"dependencies": {
-		"alphalaneous.badges_api_reimagined": ">=v1.2.0",
+		"alphalaneous.badges_api_reimagined": ">=v1.0.1",
 		"geode.node-ids": ">=v1.21.0"
 	},
 	"issues": {
