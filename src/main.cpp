@@ -3,7 +3,7 @@
 // #include <vector>
 // #include <map>
 // #include <Geode/modify/ProfilePage.hpp>
-#include <alphalaneous.badges_api_reimagined/BadgesAPI.hpp>
+#include <alphalaneous.badges_api_reimagined/include/BadgesAPI.hpp>
 
 using namespace geode::prelude;
 
