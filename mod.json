@@ -1,31 +1,25 @@
 {
-	"geode": "4.0.1",
+	"geode": "4.10.0",
 	"gd": {
 		"win": "2.2074",
+		"mac": "2.2074",
+		"ios": "2.2074",
 		"android": "2.2074"
 	},
 	"id": "dogotrigger.cherrybadges",
 	"name": "Cherry Badges",
 	"version": "v1.0.10",
 	"developers": [ "dogotrigger", "LolsShow", "BlastiXCore", "MaximalDash" ],
-	"description": "This mod adds some cherry team badges using Badges API",
+	"description": "This mod adds some cherry team badges using Badges API Reimagined",
 	"resources": {
 		"sprites": [
-			"resources/*"
+			"resources/*.png"
 		]
 	},
-	"dependencies": [
-		{
-			"id": "jouca.badgesapi",
-			"version": ">=v1.2.0",
-			"importance": "required"
-		},
-		{
-			"id": "geode.node-ids",
-			"importance": "required",
-			"version": ">=v1.17.0"
-		}
-	],
+	"dependencies": {
+		"jouca.badgesapi": ">=v1.2.0",
+		"geode.node-ids": ">=v1.21.0"
+	},
 	"issues": {
 		"info": "You can report issues about Cherry Badges in <cy>the mod's repository</c>.",
 		"url": "https://github.com/SergeyMC9730/cherrybadges"
