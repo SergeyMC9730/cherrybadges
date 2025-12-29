@@ -17,8 +17,7 @@
 		]
 	},
 	"dependencies": {
-		"alphalaneous.badges_api_reimagined": ">=v1.0.1",
-		"geode.node-ids": ">=v1.21.0"
+		"alphalaneous.badges_api_reimagined": ">=v1.0.1"
 	},
 	"issues": {
 		"info": "You can report issues about Cherry Badges in <cy>the mod's repository</c>.",
