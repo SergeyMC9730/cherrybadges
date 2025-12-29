@@ -134,7 +134,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& staff = CGlobal::staff;
-            if (std::ranges::find(staff, info.userName) == staff.end()) return;
+            if (std::ranges::find(staff, geode::utils::string::toLower(info.userName)) == staff.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
