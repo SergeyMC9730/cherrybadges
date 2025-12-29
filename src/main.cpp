@@ -9,20 +9,20 @@ using namespace geode::prelude;
 
 namespace CGlobal {
     std::map<std::string, std::vector<std::string>> members = {
-        {"unknown", {"cherryteam", "LordVadercraft", "vagunaru", 
-            "Maybbee", "hxkxrxdnxss",  "Flame5252", "LolsShow", 
-			"nikverr", "Partur", "VerMir24", "Pes11"}}, // CT_badge_01_002.png would be loaded
-        {"tech", {"dogotrigger", "jaizereal", "pineapplecat", "TobyAdd"}},
-        {"creator", {"eseattle", "Louree", "winchester94", "kissskisss", "Kanati", 
-            "pufiksunduk", "akek0", "yoncawave", "Beateo", "saures", "vust",
-            "H4ss1um", "CHRAPIVA", "HypereliX", "Kivvvi",
-			"extxzyyyy", "azhir", "Leftyy", "viperarctarus",
-			"HatPlayer", "LAWET", "SacredMode"}},
-        {"musician", {"BlastiXCore", "enipoint"}},
-        {"leader", {"qmystic", "ElizabethaGames", "inex"}},
-        {"artist", {"maximaldash", "pineapplecat", "hantein", "HelpegasuS", "wintermonster"}},
-        {"media", {"Zhopolom", "qRosen", "MaFFaKa", "Finnonie"}},
-        {"record", {"Luster3", "blessedmt", "ElPaan", "ShadowPlayerOL", "midix"}}
+        {"unknown", {"cherryteam", "lordvadercraft", "vagunaru", 
+            "maybbee", "hxkxrxdnxss",  "flame5252", "lolsshow", 
+			"nikverr", "partur", "vermir24", "pes11"}}, // ct_badge_01_002.png would be loaded
+        {"tech", {"dogotrigger", "jaizereal", "pineapplecat", "tobyadd"}},
+        {"creator", {"eseattle", "louree", "winchester94", "kissskisss", "kanati", 
+            "pufiksunduk", "akek0", "yoncawave", "beateo", "saures", "vust",
+            "h4ss1um", "chrapiva", "hyperelix", "kivvvi",
+			"extxzyyyy", "azhir", "leftyy", "viperarctarus",
+			"hatplayer", "lawet", "sacredmode"}},
+        {"musician", {"blastixcore", "enipoint"}},
+        {"leader", {"qmystic", "elizabethagames", "inex"}},
+        {"artist", {"maximaldash", "pineapplecat", "hantein", "helpegasus", "wintermonster"}},
+        {"media", {"zhopolom", "qrosen", "maffaka", "finnonie"}},
+        {"record", {"luster3", "blessedmt", "elpaan", "shadowplayerol", "midix"}}
     };
 
     std::vector<std::string> staff = {
@@ -128,7 +128,7 @@ $on_mod(Loaded) {
     BadgesAPI::registerBadge(
         "cherry-member-badge-staff"_spr,
         "Cherry Team Staff",
-        "This user is <cp>cherry team staff</c>. They can suggest people <cy>to join the cherry team</c>.",
+        "This user is part of the <cp>cherry team staff</c>. They can suggest people <cy>to join the cherry team</c>.",
         [] {
             return CCSprite::create("CT_badge_01_003.png"_spr); // TEMPORARY PLACEHOLDER. PLEASE MAKE A NEW SPRITE ON YOUR OWN
         },
@@ -147,7 +147,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& grinder = CGlobal::members["grinder"];
-            if (std::ranges::find(grinder, info.userName) == grinder.end()) return;
+            if (std::ranges::find(grinder, geode::utils::string::toLower(info.userName)) == grinder.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
@@ -160,7 +160,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& record = CGlobal::members["record"];
-            if (std::ranges::find(record, info.userName) == record.end()) return;
+            if (std::ranges::find(record, geode::utils::string::toLower(info.userName)) == record.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
@@ -173,7 +173,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& media = CGlobal::members["media"];
-            if (std::ranges::find(media, info.userName) == media.end()) return;
+            if (std::ranges::find(media, geode::utils::string::toLower(info.userName)) == media.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
@@ -186,7 +186,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& artist = CGlobal::members["artist"];
-            if (std::ranges::find(artist, info.userName) == artist.end()) return;
+            if (std::ranges::find(artist, geode::utils::string::toLower(info.userName)) == artist.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
@@ -199,7 +199,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& leader = CGlobal::members["leader"];
-            if (std::ranges::find(leader, info.userName) == leader.end()) return;
+            if (std::ranges::find(leader, geode::utils::string::toLower(info.userName)) == leader.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
@@ -212,20 +212,20 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& musician = CGlobal::members["musician"];
-            if (std::ranges::find(musician, info.userName) == musician.end()) return;
+            if (std::ranges::find(musician, geode::utils::string::toLower(info.userName)) == musician.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
     BadgesAPI::registerBadge(
         "cherry-member-badge-creator"_spr,
-        "Cherry Team Creator (Decorator, Layout Maker, or Part Joiner)",
-        "This user <cj>works on levels made by cherry team</c>. This player either <cp>knows the level editor very well</c> or <cb>just works on level layouts/decoration</c>.",
+        "Cherry Team Creator",
+        "This user <cj>works on levels made by cherry team</c>. This player either <cp>knows the level editor very well</c> or <cb>just works on level layouts, decoration, and/or merging level parts.</c>.",
         [] {
             return CCSprite::create("CT_badge_06_001.png"_spr);
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& creator = CGlobal::members["creator"];
-            if (std::ranges::find(creator, info.userName) == creator.end()) return;
+            if (std::ranges::find(creator, geode::utils::string::toLower(info.userName)) == creator.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
@@ -238,7 +238,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& tech = CGlobal::members["tech"];
-            if (std::ranges::find(tech, info.userName) == tech.end()) return;
+            if (std::ranges::find(tech, geode::utils::string::toLower(info.userName)) == tech.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
@@ -251,7 +251,7 @@ $on_mod(Loaded) {
         },
         [] (const Badge& badge, const UserInfo& info) {
             const std::vector<std::string>& unknowns = CGlobal::members["unknown"];
-            if (std::ranges::find(unknowns, info.userName) == unknowns.end()) return;
+            if (std::ranges::find(unknowns, geode::utils::string::toLower(info.userName)) == unknowns.end()) return;
             BadgesAPI::showBadge(badge);
         }
     );
